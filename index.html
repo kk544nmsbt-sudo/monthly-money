@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="What to pay each month: bills already paid, and what still comes out of Barclays and the Trading 212 card.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="What I pay">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#143528">
+  <meta name="color-scheme" content="light only">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="apple-touch-icon.png">
+  <title>What I pay each month</title>
+  <style>
+    :root {
+      --ink: #1a241c;
+      --muted: #5c665e;
+      --bg: #f6efe4;
+      --card: #fffaf3;
+      --line: #e4d6c3;
+      --green: #143528;
+      --green-mid: #1f4d38;
+      --green-deep: #0c2419;
+      --gold: #c9a227;
+      --gold-soft: #f6e7b8;
+      --cream: #fff6d8;
+      --amber: #8a5a12;
+      --amber-bg: #f8ebd3;
+      --ok: #0f6b57;
+      --ok-bg: #e5f4ef;
+      --shadow: 0 1px 3px rgba(20, 53, 40, 0.08);
+      --radius: 16px;
+      --serif: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light only; background: var(--bg); }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 1.08rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .page { max-width: 44rem; margin: 0 auto; padding: 1.15rem 0.95rem 2.4rem; }
+    h1, h2 { font-family: var(--serif); line-height: 1.15; }
+    p, li { overflow-wrap: anywhere; }
+    p { margin: 0 0 0.7rem; }
+    p:last-child { margin-bottom: 0; }
+
+    header.hero {
+      background: linear-gradient(165deg, var(--green-deep) 0%, var(--green) 55%, var(--green-mid) 100%);
+      color: #fffaf3;
+      padding: 1.4rem 1.15rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+      border-bottom: 6px solid var(--gold);
+    }
+    header.hero h1 {
+      font-size: clamp(1.7rem, 8vw, 2.5rem);
+      font-weight: 700;
+      margin: 0 0 0.45rem;
+    }
+    header.hero .lede { margin: 0; color: var(--gold-soft); font-size: 1.02rem; }
+
+    .months {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.4rem;
+      margin: 0 0 1rem;
+    }
+    .months button {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.7rem 0.3rem;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      background: var(--card);
+      color: var(--green-deep);
+      cursor: pointer;
+    }
+    .months button[aria-selected="true"] {
+      background: var(--green);
+      color: #fffaf3;
+    }
+
+    .lead { margin: 0 0 0.85rem; color: var(--muted); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 0.7rem 0.75rem;
+    }
+    .metric .lbl { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.15rem; }
+    .metric .val { font-weight: 800; font-size: 1.18rem; font-variant-numeric: tabular-nums; color: var(--green-deep); }
+    .metric .detail { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: var(--muted); }
+
+    .todo {
+      background: var(--amber-bg);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.1rem 1.05rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+    .todo .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 0.3rem;
+    }
+    .todo h2 { margin: 0 0 0.7rem; font-size: 1.7rem; color: var(--amber); }
+    .todo.all-clear {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+    }
+    .todo.all-clear .eyebrow, .todo.all-clear h2 { color: var(--ok); }
+
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.05rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    section.panel.done-panel { border-left: 6px solid var(--ok); }
+    .panel-head { margin: 0 0 0.75rem; }
+    .panel-head h2 { margin: 0; font-size: 1.4rem; color: var(--green-deep); }
+    section.panel.done-panel .panel-head h2 { color: var(--ok); }
+    .note { color: var(--muted); font-size: 0.98rem; margin: 0 0 0.75rem; }
+
+    .pay-list { list-style: none; margin: 0; padding: 0; }
+    .pay-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.15rem 0.7rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .pay-list li:first-child { border-top: 0; padding-top: 0.1rem; }
+    .pay-list .name { font-weight: 700; font-size: 1.08rem; }
+    .pay-list .amt { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pay-list .meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.95rem; }
+    .pay-list .day {
+      grid-column: 1 / -1;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+    }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.05rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #efe4d4;
+      color: #5c4a2e;
+      white-space: nowrap;
+      margin-left: 0.25rem;
+      vertical-align: middle;
+    }
+    .tick {
+      display: inline-block;
+      margin-right: 0.3rem;
+      color: var(--ok);
+      font-weight: 800;
+    }
+
+    .totals {
+      list-style: none;
+      margin: 0.85rem 0 0;
+      padding: 0.75rem 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .totals li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.35rem 0.7rem;
+      padding: 0.25rem 0;
+      font-weight: 650;
+    }
+    .totals .amt { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .totals .grand { font-size: 1.08rem; color: var(--green-deep); padding-top: 0.45rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.95rem; padding: 0.5rem 0.5rem 0; }
+    footer p { margin: 0.35rem 0; }
+    .share-bar { margin: 0.8rem auto 0; }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.6rem; }
+    .share-btn, .open-browser {
+      font: inherit; font-weight: 700; font-size: 0.95rem;
+      border-radius: 999px; padding: 0.5rem 1.1rem;
+      border: 2px solid var(--green); text-decoration: none; cursor: pointer;
+    }
+    .share-btn { background: var(--green); color: #fffaf3; }
+    .open-browser { background: transparent; color: var(--green-deep); }
+    .share-url { margin: 0.5rem 0 0; font-size: 0.78rem; word-break: break-all; }
+    .share-status { min-height: 1.2em; margin: 0.2rem 0 0; font-weight: 700; color: var(--ok); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>What I pay each month</h1>
+      <p class="lede">November and December 2026 from the monthly money figures, plus an estimate for January 2027.</p>
+    </header>
+
+    <div class="months" role="tablist" aria-label="Choose a month">
+      <button type="button" role="tab" id="tab-nov" data-month="nov" aria-selected="false" aria-controls="month-view">Nov 2026</button>
+      <button type="button" role="tab" id="tab-dec" data-month="dec" aria-selected="true" aria-controls="month-view">Dec 2026</button>
+      <button type="button" role="tab" id="tab-jan" data-month="jan" aria-selected="false" aria-controls="month-view">Jan 2027</button>
+    </div>
+
+    <div id="month-view" role="tabpanel" aria-labelledby="tab-dec"></div>
+
+    <footer>
+      <p>Last updated 30 Nov 2026</p>
+      <div class="share-bar">
+        <div class="share-actions">
+          <button type="button" class="share-btn" data-share>Share this page</button>
+          <a class="open-browser" href="https://kk544nmsbt-sudo.github.io/monthly-money/" target="_blank" rel="noopener">Open in browser</a>
+        </div>
+        <p class="share-url">https://kk544nmsbt-sudo.github.io/monthly-money/</p>
+        <p class="share-status" data-share-status aria-live="polite"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  var SITE_VERSION = "2026-11-30-1";
+  var PAGE_URL = "https://kk544nmsbt-sudo.github.io/monthly-money/";
+
+  var MONTHS = {
+    nov: {
+      lead: "Here is November 2026, from the recorded figures.",
+      metrics: [
+        { label: "Money in", value: "£3,020.36" },
+        { label: "Bills I pay myself", value: "£2,336.25" },
+        { label: "Regular payments", value: "£443.42" },
+        { label: "All outgoings", value: "£2,779.67" }
+      ],
+      todoClear: true,
+      todoTitle: "All done this month",
+      todos: [
+        { name: "Nothing left to pay or tick", meta: "The bills you pay yourself are all ticked paid, including both rent payments. Virgin Media was paid on 14 Nov from the T212 card." }
+      ],
+      doneNote: "All marked paid on the November figures.",
+      done: [
+        { name: "Tax savings", amt: "£600.00", meta: "Paid" },
+        { name: "Family savings", amt: "£250.00", meta: "Paid" },
+        { name: "Stocks and shares ISA", amt: "£250.00", meta: "Paid" },
+        { name: "Rent", amt: "£720.00", meta: "Paid 1 Nov. November was 5 Mondays (£932.80), plus £53.45 owed from October" },
+        { name: "Rent still to pay", amt: "£266.25", meta: "Paid 18 Nov. November rent now cleared, including the 30 Nov charge" },
+        { name: "Gas (British Gas)", amt: "£50.00", meta: "Paid" },
+        { name: "Electric (OVO)", amt: "£90.00", meta: "Paid" },
+        { name: "Christmas savings", amt: "£100.00", meta: "Paid" },
+        { name: "Dad TV", amt: "£10.00", meta: "Paid" }
+      ],
+      autoNote: "Virgin Media was paid on 14 Nov from the T212 card. Virgin and Netflix come off that card; everything else comes out of Barclays.",
+      auto: [
+        { day: "1st", name: "Car tax", amt: "£17.50" },
+        { day: "1st", name: "Van tax", amt: "£31.50" },
+        { day: "4th", name: "Apple Care (Liz's iPad)", amt: "£3.49" },
+        { day: "5th", name: "AA", amt: "£22.91" },
+        { day: "5th", name: "DWP repayment", amt: "£19.98" },
+        { day: "7th", name: "AppleCare One", amt: "£21.98" },
+        { day: "10th", name: "Home insurance", amt: "£10.24" },
+        { day: "14th", name: "Virgin Media", amt: "£100.49", t212: true },
+        { day: "14th", name: "Netflix", amt: "£8.50", t212: true },
+        { day: "17th", name: "Van insurance", amt: "£23.55" },
+        { day: "18th", name: "Car insurance", amt: "£25.56" },
+        { day: "19th", name: "O2", amt: "£34.21" },
+        { day: "20th", name: "Ring", amt: "£7.99" },
+        { day: "20th", name: "Apple Care (Liz's iPhone)", amt: "£9.49" },
+        { day: "22nd", name: "TV licence", amt: "£14.95" },
+        { day: "25th", name: "Creation", amt: "£28.13" },
+        { day: "25th", name: "Apple One", amt: "£36.95" },
+        { day: "27th", name: "X Premium", amt: "£26.00" }
+      ],
+      barclays: "£334.43",
+      t212: "£108.99",
+      regular: "£443.42"
+    },
+    dec: {
+      lead: "Here is December 2026, from the recorded figures.",
+      metrics: [
+        { label: "Money in", value: "£3,225.00" },
+        { label: "Bills I pay myself", value: "£2,055.68" },
+        { label: "Regular payments", value: "£449.17" },
+        { label: "All outgoings", value: "£2,504.85" }
+      ],
+      todoTitle: "To do this month",
+      todos: [
+        { name: "Virgin Media", amt: "£100.49", meta: "Pay this on the T212 card, then mark it paid" },
+        { name: "Ben's £225 in Barclays", meta: "Needs to be in before the 25th, for Creation and Apple One" },
+        { name: "Next Lotto £16", meta: "Not due until the tickets run out after Sat 26 Dec" }
+      ],
+      doneNote: "All marked paid on 29 Nov.",
+      done: [
+        { name: "Tax savings", amt: "£600.00", meta: "Paid 29 Nov" },
+        { name: "Family savings", amt: "£250.00", meta: "Paid 29 Nov" },
+        { name: "Stocks and shares ISA", amt: "£400.00", meta: "Paid 29 Nov" },
+        { name: "Rent", amt: "£559.68", meta: "Paid 29 Nov. Four Mondays at £186.56, less one free week" },
+        { name: "Gas (British Gas)", amt: "£50.00", meta: "Paid 29 Nov" },
+        { name: "Electric (OVO)", amt: "£70.00", meta: "Paid 29 Nov" },
+        { name: "Christmas savings", amt: "£100.00", meta: "Paid 29 Nov" },
+        { name: "Dad TV", amt: "£10.00", meta: "Paid 29 Nov" },
+        { name: "Lotto tickets", amt: "£16.00", meta: "Paid 29 Nov, covering the Wednesday and Saturday draws up to Sat 26 Dec" }
+      ],
+      autoNote: "Virgin Media is early to mid month, so it sits with the 8th–14th. Virgin and Netflix come off the T212 card; everything else comes out of Barclays.",
+      auto: [
+        { day: "1st", name: "Car tax", amt: "£17.50" },
+        { day: "1st", name: "Van tax", amt: "£31.50" },
+        { day: "4th", name: "Apple Care (Liz's iPad)", amt: "£3.49" },
+        { day: "5th", name: "AA", amt: "£29.50" },
+        { day: "5th", name: "DWP repayment", amt: "£19.98" },
+        { day: "Early–mid", name: "Virgin Media", amt: "£100.49", t212: true },
+        { day: "7th", name: "AppleCare One", amt: "£21.98" },
+        { day: "10th", name: "Home insurance", amt: "£9.40" },
+        { day: "14th", name: "Netflix", amt: "£8.50", t212: true },
+        { day: "17th", name: "Van insurance", amt: "£23.55" },
+        { day: "18th", name: "Car insurance", amt: "£25.56" },
+        { day: "19th", name: "O2", amt: "£34.21" },
+        { day: "20th", name: "Ring", amt: "£7.99" },
+        { day: "20th", name: "Apple Care (Liz's iPhone)", amt: "£9.49" },
+        { day: "22nd", name: "TV licence", amt: "£14.95" },
+        { day: "25th", name: "Creation", amt: "£28.13" },
+        { day: "25th", name: "Apple One", amt: "£36.95" },
+        { day: "28th", name: "X Premium", amt: "£26.00" }
+      ],
+      barclays: "£340.18",
+      t212: "£108.99",
+      regular: "£449.17"
+    },
+    jan: {
+      lead: "January 2027 is an estimate, based on December's regular bills and payments. There is no wage figure yet, and rent depends on free weeks still to confirm.",
+      metrics: [
+        { label: "Bills I pay myself", value: "£1,496.00", detail: "Estimate, excluding rent" },
+        { label: "Regular payments", value: "£449.13", detail: "Estimate" },
+        { label: "All outgoings", value: "£1,945.13", detail: "Estimate, excluding rent" }
+      ],
+      todoTitle: "To do this month",
+      todos: [
+        { name: "Confirm free rent weeks", meta: "Weekly rent is £186.56. The January total is not set until free weeks are confirmed" },
+        { name: "Tax savings", amt: "£600.00" },
+        { name: "Family savings", amt: "£250.00" },
+        { name: "Stocks and shares ISA", amt: "£400.00" },
+        { name: "Christmas savings", amt: "£100.00" },
+        { name: "Gas (British Gas)", amt: "£50.00" },
+        { name: "Electric (OVO)", amt: "£70.00" },
+        { name: "Dad TV", amt: "£10.00" },
+        { name: "Lotto tickets", amt: "£16.00", meta: "Due once the tickets run out after Sat 26 Dec" },
+        { name: "Virgin Media", amt: "£100.49", meta: "Pay this on the T212 card" },
+        { name: "Ben's £225 in Barclays", meta: "Needs to be in before the 25th" },
+        { name: "AA and car insurance", meta: "Both renew on 18 Jan, so those amounts may change" }
+      ],
+      done: [],
+      autoNote: "Estimate, based on December. Home insurance is £9.36 in January, as noted on the December figures. Virgin Media is early to mid month. Virgin and Netflix come off the T212 card; everything else comes out of Barclays.",
+      auto: [
+        { day: "1st", name: "Car tax", amt: "£17.50" },
+        { day: "1st", name: "Van tax", amt: "£31.50" },
+        { day: "4th", name: "Apple Care (Liz's iPad)", amt: "£3.49" },
+        { day: "5th", name: "AA", amt: "£29.50" },
+        { day: "5th", name: "DWP repayment", amt: "£19.98" },
+        { day: "Early–mid", name: "Virgin Media", amt: "£100.49", t212: true },
+        { day: "7th", name: "AppleCare One", amt: "£21.98" },
+        { day: "10th", name: "Home insurance", amt: "£9.36" },
+        { day: "14th", name: "Netflix", amt: "£8.50", t212: true },
+        { day: "17th", name: "Van insurance", amt: "£23.55" },
+        { day: "18th", name: "Car insurance", amt: "£25.56" },
+        { day: "19th", name: "O2", amt: "£34.21" },
+        { day: "20th", name: "Ring", amt: "£7.99" },
+        { day: "20th", name: "Apple Care (Liz's iPhone)", amt: "£9.49" },
+        { day: "22nd", name: "TV licence", amt: "£14.95" },
+        { day: "25th", name: "Creation", amt: "£28.13" },
+        { day: "25th", name: "Apple One", amt: "£36.95" },
+        { day: "28th", name: "X Premium", amt: "£26.00" }
+      ],
+      barclays: "£340.14",
+      t212: "£108.99",
+      regular: "£449.13"
+    }
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderList(items, opts) {
+    opts = opts || {};
+    return "<ul class=\"pay-list\">" + items.map(function (item) {
+      var html = "<li>";
+      if (item.day) html += "<span class=\"day\">" + esc(item.day) + "</span>";
+      html += "<span class=\"name\">";
+      if (opts.ticks) html += "<span class=\"tick\" aria-hidden=\"true\">✓</span>";
+      html += esc(item.name);
+      if (item.t212) html += " <span class=\"badge\">T212 card</span>";
+      html += "</span>";
+      html += item.amt ? "<span class=\"amt\">" + esc(item.amt) + "</span>" : "<span class=\"amt\"></span>";
+      if (item.meta) html += "<span class=\"meta\">" + esc(item.meta) + "</span>";
+      html += "</li>";
+      return html;
+    }).join("") + "</ul>";
+  }
+
+  function render(monthId) {
+    var data = MONTHS[monthId];
+    var html = "<p class=\"lead\">" + esc(data.lead) + "</p>";
+    html += "<div class=\"metrics\">";
+    data.metrics.forEach(function (m) {
+      html += "<div class=\"metric\"><span class=\"lbl\">" + esc(m.label) + "</span>";
+      html += "<span class=\"val\">" + esc(m.value) + "</span>";
+      if (m.detail) html += "<span class=\"detail\">" + esc(m.detail) + "</span>";
+      html += "</div>";
+    });
+    html += "</div>";
+
+    html += "<section class=\"todo" + (data.todoClear ? " all-clear" : "") + "\">";
+    html += "<p class=\"eyebrow\">" + (data.todoClear ? "This month" : "Still to do") + "</p>";
+    html += "<h2>" + esc(data.todoTitle) + "</h2>";
+    html += renderList(data.todos);
+    html += "</section>";
+
+    if (data.done && data.done.length) {
+      html += "<section class=\"panel done-panel\">";
+      html += "<div class=\"panel-head\"><h2>Done</h2></div>";
+      if (data.doneNote) html += "<p class=\"note\">" + esc(data.doneNote) + "</p>";
+      html += renderList(data.done, { ticks: true });
+      html += "</section>";
+    }
+
+    html += "<section class=\"panel\">";
+    html += "<div class=\"panel-head\"><h2>Coming out automatically</h2></div>";
+    if (data.autoNote) html += "<p class=\"note\">" + esc(data.autoNote) + "</p>";
+    html += renderList(data.auto);
+    html += "<ul class=\"totals\">";
+    html += "<li><span>Barclays</span><span class=\"amt\">" + esc(data.barclays) + "</span></li>";
+    html += "<li><span>T212 card</span><span class=\"amt\">" + esc(data.t212) + "</span></li>";
+    html += "<li class=\"grand\"><span>Regular payments</span><span class=\"amt\">" + esc(data.regular) + "</span></li>";
+    html += "</ul></section>";
+
+    var view = document.getElementById("month-view");
+    view.innerHTML = html;
+    view.setAttribute("aria-labelledby", "tab-" + monthId);
+  }
+
+  (function () {
+    var current = "dec";
+    document.querySelectorAll(".months button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        current = btn.getAttribute("data-month");
+        document.querySelectorAll(".months button").forEach(function (b) {
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        render(current);
+        window.scrollTo(0, 0);
+      });
+    });
+    render(current);
+
+    function checkSiteVersion() {
+      if (window.__vb) return;
+      window.__vb = true;
+      fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          var v = d && d.version ? String(d.version) : "";
+          if (!v || v === SITE_VERSION) return;
+          var key = "site-reload-" + v;
+          try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+          var p = new URLSearchParams(location.search);
+          if (p.get("v") === v) return;
+          try { sessionStorage.setItem(key, "1"); } catch (e) {}
+          p.set("v", v);
+          location.replace(location.pathname + "?" + p.toString() + location.hash);
+        })
+        .catch(function () {})
+        .then(function () { window.__vb = false; });
+    }
+    checkSiteVersion();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") checkSiteVersion();
+    });
+    window.addEventListener("pageshow", checkSiteVersion);
+
+    function showCopied(el) {
+      if (!el) return;
+      el.textContent = "Link copied";
+      setTimeout(function () { el.textContent = ""; }, 2000);
+    }
+    function copyPageUrl(status) {
+      var ok = function () { showCopied(status); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAGE_URL).then(ok).catch(function () {
+          try {
+            var t = document.createElement("textarea");
+            t.value = PAGE_URL;
+            t.setAttribute("readonly", "");
+            t.style.position = "fixed";
+            t.style.left = "-9999px";
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand("copy");
+            document.body.removeChild(t);
+            ok();
+          } catch (e) {}
+        });
+      } else {
+        try {
+          var t = document.createElement("textarea");
+          t.value = PAGE_URL;
+          t.setAttribute("readonly", "");
+          t.style.position = "fixed";
+          t.style.left = "-9999px";
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          document.body.removeChild(t);
+          ok();
+        } catch (e) {}
+      }
+    }
+    document.querySelectorAll("[data-share]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var bar = btn.closest(".share-bar");
+        var status = bar && bar.querySelector("[data-share-status]");
+        if (navigator.share) {
+          navigator.share({ title: document.title, url: PAGE_URL }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyPageUrl(status);
+          });
+        } else {
+          copyPageUrl(status);
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
