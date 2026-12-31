@@ -73,7 +73,7 @@
 
     .months {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 0.4rem;
       margin: 0 0 1rem;
     }
@@ -223,19 +223,20 @@
   <div class="page">
     <header class="hero">
       <h1>What I pay each month</h1>
-      <p class="lede">November and December 2026 from the monthly money figures, plus an estimate for January 2027.</p>
+      <p class="lede">November and December 2026 and January 2027 from the monthly money figures, plus an estimate for February 2027.</p>
     </header>
 
     <div class="months" role="tablist" aria-label="Choose a month">
       <button type="button" role="tab" id="tab-nov" data-month="nov" aria-selected="false" aria-controls="month-view">Nov 2026</button>
-      <button type="button" role="tab" id="tab-dec" data-month="dec" aria-selected="true" aria-controls="month-view">Dec 2026</button>
-      <button type="button" role="tab" id="tab-jan" data-month="jan" aria-selected="false" aria-controls="month-view">Jan 2027</button>
+      <button type="button" role="tab" id="tab-dec" data-month="dec" aria-selected="false" aria-controls="month-view">Dec 2026</button>
+      <button type="button" role="tab" id="tab-jan" data-month="jan" aria-selected="true" aria-controls="month-view">Jan 2027</button>
+      <button type="button" role="tab" id="tab-feb" data-month="feb" aria-selected="false" aria-controls="month-view">Feb 2027</button>
     </div>
 
-    <div id="month-view" role="tabpanel" aria-labelledby="tab-dec"></div>
+    <div id="month-view" role="tabpanel" aria-labelledby="tab-jan"></div>
 
     <footer>
-      <p>Last updated 23 Dec 2026</p>
+      <p>Last updated 31 Dec 2026</p>
       <div class="share-bar">
         <div class="share-actions">
           <button type="button" class="share-btn" data-share>Share this page</button>
@@ -248,7 +249,7 @@
   </div>
 
   <script>
-  var SITE_VERSION = "2026-12-23-1";
+  var SITE_VERSION = "2026-12-31-1";
   var PAGE_URL = "https://kk544nmsbt-sudo.github.io/monthly-money/";
 
   var MONTHS = {
@@ -303,16 +304,17 @@
       regular: "£443.42"
     },
     dec: {
-      lead: "Here is December 2026, from the recorded figures.",
+      lead: "Here is December 2026, from the recorded figures. Everything for December is done.",
       metrics: [
         { label: "Money in", value: "£3,225.00" },
         { label: "Bills I pay myself", value: "£2,055.68" },
         { label: "Regular payments", value: "£456.53" },
         { label: "All outgoings", value: "£2,512.21" }
       ],
-      todoTitle: "To do this month",
+      todoClear: true,
+      todoTitle: "All done this month",
       todos: [
-        { name: "Next Lotto £16", meta: "Not due until the tickets run out after Sat 26 Dec" }
+        { name: "Nothing left to pay or tick", meta: "All December bills and regular payments are done. New Lotto tickets were bought on 28 Dec." }
       ],
       doneNote: "Bills marked paid on 29 Nov. Ben's £225 was received on 5 Dec. Virgin Media was paid on 9 Dec.",
       done: [
@@ -347,62 +349,114 @@
         { day: "20th", name: "Ring", amt: "£7.99", meta: "Taken 20/21 Dec" },
         { day: "20th", name: "Apple Care (Liz's iPhone)", amt: "£9.49", meta: "Taken 20/21 Dec" },
         { day: "22nd", name: "TV licence", amt: "£14.95", meta: "Taken 22 Dec" },
-        { day: "25th", name: "Creation", amt: "£28.13" },
-        { day: "25th", name: "Apple One", amt: "£36.95" },
-        { day: "28th", name: "X Premium", amt: "£26.00", meta: "Card payment. Rich cancelled it on 10 Dec but decided on 15 Dec to keep it" }
+        { day: "25th", name: "Creation", amt: "£28.13", meta: "Taken 29 Dec" },
+        { day: "25th", name: "Apple One", amt: "£36.95", meta: "Taken 25 Dec" },
+        { day: "28th", name: "X Premium", amt: "£26.00", meta: "Taken 28 Dec. Card payment" }
       ],
       barclays: "£441.03",
       t212: "£15.50",
       regular: "£456.53"
     },
     jan: {
-      lead: "January 2027 is an estimate, based on December's regular bills and payments. There is no wage figure yet, and rent depends on free weeks still to confirm.",
+      lead: "Here is January 2027, from the recorded figures. Money in is £3,000.00 from Family savings (confirmed) and £225.00 son's rent (not received yet).",
       metrics: [
-        { label: "Bills I pay myself", value: "£1,496.00", detail: "Estimate, excluding rent" },
-        { label: "Regular payments", value: "£450.23", detail: "Estimate" },
-        { label: "All outgoings", value: "£1,946.23", detail: "Estimate, excluding rent" }
+        { label: "Money in", value: "£3,225.00" },
+        { label: "Bills I pay myself", value: "£2,069.68" },
+        { label: "Regular payments", value: "£423.93" },
+        { label: "All outgoings", value: "£2,493.61" }
       ],
       todoTitle: "To do this month",
       todos: [
-        { name: "Confirm free rent weeks", meta: "Weekly rent is £186.56. The January total is not set until free weeks are confirmed" },
+        { name: "Virgin Media", amt: "£100.49", meta: "Pay by hand, early to mid month" },
+        { name: "Lotto tickets", amt: "£0.00", meta: "Still to buy, on another day" },
+        { name: "Ben's £225 in Barclays", amt: "£225.00", meta: "Son's rent, not received yet" },
+        { name: "AA renewal", meta: "Renews 18 Jan. Check the new price" },
+      ],
+      doneNote: "All bills I pay myself were paid on 31 Dec.",
+      done: [
+        { name: "Tax savings", amt: "£600.00", meta: "Paid 31 Dec" },
+        { name: "Family savings", amt: "£250.00", meta: "Paid 31 Dec" },
+        { name: "Stocks and shares ISA", amt: "£400.00", meta: "Paid 31 Dec" },
+        { name: "Rent", amt: "£559.68", meta: "Paid 31 Dec. Three weeks at £186.56, with one free week" },
+        { name: "Gas (British Gas)", amt: "£50.00", meta: "Paid 31 Dec" },
+        { name: "Electric (OVO)", amt: "£100.00", meta: "Paid 31 Dec. One-off top-up, usually £70" },
+        { name: "Christmas savings", amt: "£100.00", meta: "Paid 31 Dec" },
+        { name: "Dad TV", amt: "£10.00", meta: "Paid 31 Dec" },
+      ],
+      autoNote: "Only Netflix comes off the T212 card; everything else is counted under Barclays. Virgin Media is paid by hand and is not paid yet. There is no Smarty payment.",
+      auto: [
+        { day: "1st", name: "Car tax", amt: "£17.50", meta: "Not taken yet" },
+        { day: "1st", name: "Van tax", amt: "£31.50", meta: "Not taken yet" },
+        { day: "2nd", name: "Lebara (work mobile)", amt: "£1.10", meta: "Not taken yet" },
+        { day: "4th", name: "Apple Care (Liz's iPad)", amt: "£3.49", meta: "Not taken yet" },
+        { day: "5th", name: "AA", amt: "£29.50", meta: "Not taken yet" },
+        { day: "5th", name: "DWP repayment", amt: "£19.98", meta: "Not taken yet" },
+        { day: "Early–mid", name: "Virgin Media", amt: "£100.49", meta: "Pay by hand (usually the T212 card). Not paid yet" },
+        { day: "7th", name: "AppleCare One", amt: "£21.98", meta: "Not taken yet" },
+        { day: "10th", name: "Home insurance", amt: "£9.36", meta: "LV. Not taken yet" },
+        { day: "14th", name: "Netflix", amt: "£8.50", t212: true, meta: "Not taken yet" },
+        { day: "17th", name: "Van insurance", amt: "£23.55", meta: "Not taken yet" },
+        { day: "18th", name: "Car insurance", amt: "£0.00", meta: "Nothing to pay in January. Be Wiser ends 17 Jan" },
+        { day: "19th", name: "O2", amt: "£33.47", meta: "Not taken yet" },
+        { day: "20th", name: "Ring", amt: "£7.99", meta: "Not taken yet" },
+        { day: "20th", name: "Apple Care (Liz's iPhone)", amt: "£9.49", meta: "Not taken yet" },
+        { day: "22nd", name: "TV licence", amt: "£14.95", meta: "Not taken yet" },
+        { day: "25th", name: "Creation", amt: "£28.13", meta: "Not taken yet" },
+        { day: "25th", name: "Apple One", amt: "£36.95", meta: "Not taken yet" },
+        { day: "28th", name: "X Premium", amt: "£26.00", meta: "Not taken yet" },
+      ],
+      barclays: "£415.43",
+      t212: "£8.50",
+      regular: "£423.93"
+    },
+    feb: {
+      lead: "February 2027 is an estimate, based on January's bills and payments. Rent is estimated at £746.24 for 4 Mondays (1, 8, 15 and 22 Feb) at £186.56, and is not included in the headline totals.",
+      metrics: [
+        { label: "Bills I pay myself", value: "£1,480.00", detail: "Estimate, excluding rent" },
+        { label: "Regular payments", value: "£452.25", detail: "Estimate" },
+        { label: "All outgoings", value: "£1,932.25", detail: "Estimate, excluding rent" }
+      ],
+      todoTitle: "To do this month",
+      todos: [
         { name: "Tax savings", amt: "£600.00" },
         { name: "Family savings", amt: "£250.00" },
         { name: "Stocks and shares ISA", amt: "£400.00" },
-        { name: "Christmas savings", amt: "£100.00" },
+        { name: "Rent", amt: "£746.24", meta: "4 Mondays (1, 8, 15 and 22 Feb) at £186.56" },
         { name: "Gas (British Gas)", amt: "£50.00" },
-        { name: "Electric (OVO)", amt: "£70.00" },
+        { name: "Electric (OVO)", amt: "£70.00", meta: "Back to the usual £70" },
+        { name: "Christmas savings", amt: "£100.00" },
         { name: "Dad TV", amt: "£10.00" },
-        { name: "Lotto tickets", amt: "£16.00", meta: "Due once the tickets run out after Sat 26 Dec" },
-        { name: "Virgin Media", amt: "£100.49", meta: "Pay this on the T212 card" },
+        { name: "Lotto tickets", amt: "£0.00", meta: "No amount set. Add the cost when new tickets are bought" },
+        { name: "Virgin Media", amt: "£100.49", meta: "Pay by hand, early to mid month" },
         { name: "Ben's £225 in Barclays", meta: "Needs to be in before the 25th" },
-        { name: "AA and car insurance", meta: "Both renew on 18 Jan, so those amounts may change" }
+        { name: "AA", amt: "£29.50", meta: "Check the new price after the 18 Jan renewal" },
       ],
       done: [],
-      autoNote: "Estimate, based on December. Home insurance is £9.36 in January, as noted on the December figures. Virgin Media is early to mid month. Virgin and Netflix come off the T212 card; everything else comes out of Barclays, including Lebara (work mobile).",
+      autoNote: "Estimate, based on January. Only Netflix comes off the T212 card; everything else is counted under Barclays. Virgin Media is paid by hand. AA may change after the January renewal.",
       auto: [
         { day: "1st", name: "Car tax", amt: "£17.50" },
         { day: "1st", name: "Van tax", amt: "£31.50" },
+        { day: "1st", name: "Car insurance (Direct Line)", amt: "£28.32" },
         { day: "2nd", name: "Lebara (work mobile)", amt: "£1.10" },
         { day: "4th", name: "Apple Care (Liz's iPad)", amt: "£3.49" },
-        { day: "5th", name: "AA", amt: "£29.50" },
+        { day: "5th", name: "AA", amt: "£29.50", meta: "Check. Price unknown after the 18 Jan renewal, so £29.50 is kept for now" },
         { day: "5th", name: "DWP repayment", amt: "£19.98" },
-        { day: "Early–mid", name: "Virgin Media", amt: "£100.49", t212: true },
+        { day: "Early–mid", name: "Virgin Media", amt: "£100.49", meta: "Pay by hand (usually the T212 card)" },
         { day: "7th", name: "AppleCare One", amt: "£21.98" },
-        { day: "10th", name: "Home insurance", amt: "£9.36" },
+        { day: "10th", name: "Home insurance", amt: "£9.36", meta: "LV" },
         { day: "14th", name: "Netflix", amt: "£8.50", t212: true },
         { day: "17th", name: "Van insurance", amt: "£23.55" },
-        { day: "18th", name: "Car insurance", amt: "£25.56" },
-        { day: "19th", name: "O2", amt: "£34.21" },
+        { day: "19th", name: "O2", amt: "£33.47" },
         { day: "20th", name: "Ring", amt: "£7.99" },
         { day: "20th", name: "Apple Care (Liz's iPhone)", amt: "£9.49" },
         { day: "22nd", name: "TV licence", amt: "£14.95" },
         { day: "25th", name: "Creation", amt: "£28.13" },
         { day: "25th", name: "Apple One", amt: "£36.95" },
-        { day: "28th", name: "X Premium", amt: "£26.00" }
+        { day: "28th", name: "X Premium", amt: "£26.00" },
       ],
-      barclays: "£341.24",
-      t212: "£108.99",
-      regular: "£450.23"
+      barclays: "£443.75",
+      t212: "£8.50",
+      regular: "£452.25"
     }
   };
 
@@ -473,7 +527,7 @@
   }
 
   (function () {
-    var current = "dec";
+    var current = "jan";
     document.querySelectorAll(".months button").forEach(function (btn) {
       btn.addEventListener("click", function () {
         current = btn.getAttribute("data-month");
